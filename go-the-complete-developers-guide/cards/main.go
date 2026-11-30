@@ -13,5 +13,7 @@ func main() {
 	hand.printCards()
 	remainingDeck.printCards()
 
+	cards.saveToFile("myDeck")
+
 	fmt.Println([]byte(hand.toString()))
 }
