@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math/rand/v2"
 	"os"
 	"strings"
 )
@@ -40,6 +41,12 @@ func deal(d deck, handSize int) (deck, deck) {
 }
 
 func (d deck) shuffle() {
+	for index := range d {
+		newPosition := rand.IntN(len(d) - 1)
+
+		d[index], d[newPosition] = d[newPosition], d[index]
+
+	}
 
 }
 
