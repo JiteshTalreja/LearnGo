@@ -2,9 +2,10 @@ package main
 
 import (
 	"fmt"
-	"math/rand/v2"
+	"math/rand"
 	"os"
 	"strings"
+	"time"
 )
 
 /* Create a new dataype called deck
@@ -41,8 +42,11 @@ func deal(d deck, handSize int) (deck, deck) {
 }
 
 func (d deck) shuffle() {
+	source := rand.NewSource(time.Now().UnixNano())
+	r := rand.New(source)
+
 	for index := range d {
-		newPosition := rand.IntN(len(d) - 1)
+		newPosition := r.Intn(len(d) - 1)
 
 		d[index], d[newPosition] = d[newPosition], d[index]
 
