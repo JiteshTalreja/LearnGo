@@ -13,4 +13,8 @@ func TestNewDeck(t *testing.T) {
 	if reflect.TypeOf(d).Name() != "deck" {
 		t.Errorf("Expected type deck but got %T", d)
 	}
+
+	if d[0] != "Ace of Hearts" {
+		t.Errorf("Expected first card of Ace of hearts but got %v", d[0])
+	}
 }
